@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+*.pem
+*.key
+data/
+*.safetensors
+.DS_Store
+models/commfor-384.onnx
+models/detectra-v1.onnx
+models/frontier-calibrator.json
+models/frontier-2026-08.onnx

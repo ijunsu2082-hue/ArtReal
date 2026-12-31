@@ -1,0 +1,50 @@
+[
+ {
+  "file": "human-painting.jpg",
+  "title": "Still Life with Fish, Bread, and Kettle",
+  "truth": "human",
+  "credit": "Cleveland Museum of Art, c. 1772",
+  "license": "CC0-1.0",
+  "source_url": "https://clevelandart.org/art/1983.97"
+ },
+ {
+  "file": "ai-watercolor.jpg",
+  "title": "AI-generated watercolor",
+  "truth": "ai",
+  "credit": "Generated with GPT Image, neonforestmist",
+  "license": "Apache-2.0",
+  "source_url": "https://huggingface.co/datasets/neonforestmist/GPT_Watercolor_Anime_Style_Images"
+ },
+ {
+  "file": "human-photo.jpg",
+  "title": "STS-135 Atlantis' final tow back",
+  "truth": "human",
+  "credit": "Kim Shiflett, Taken on 21 July 2011",
+  "license": "Public Domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:STS-135_Atlantis%27_final_tow_back.jpg"
+ },
+ {
+  "file": "ai-photo.jpg",
+  "title": "AI-generated stock photo",
+  "truth": "ai",
+  "credit": "Generated with FLUX.2 klein 4B, agentlans",
+  "license": "CC0 1.0",
+  "source_url": "https://huggingface.co/datasets/agentlans/FLUX.2-klein-4B-stock-photos"
+ },
+ {
+  "file": "human-digital-painting.jpg",
+  "title": "Pepper&Carrot, episode 10",
+  "truth": "human",
+  "credit": "David Revoy, 2015",
+  "license": "CC BY 4.0",
+  "source_url": "https://www.peppercarrot.com"
+ },
+ {
+  "file": "ai-glass-art.jpg",
+  "title": "AI-generated glass art",
+  "truth": "ai",
+  "credit": "Generated with GPT Image, neonforestmist",
+  "license": "Apache-2.0",
+  "source_url": "https://huggingface.co/datasets/neonforestmist/GPT_Glass_Art_Style_Images"
+ }
+]

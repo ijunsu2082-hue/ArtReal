@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="ArtReal examines an image, shows several independent kinds of evidence, and says so when it cannot tell whether AI made it.">
+<title>ArtReal</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/EBGaramond-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body data-state="empty">
+
+<svg class="symbols" aria-hidden="true" focusable="false">
+  <symbol id="icon-likely_human" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="23" fill="currentColor"/>
+    <g fill="none" stroke="var(--card)" stroke-width="2.6" stroke-linecap="round">
+      <path d="M13 29v-5a11 11 0 0 1 22 0v5"/>
+      <path d="M18.5 34V24a5.5 5.5 0 0 1 11 0v8"/>
+      <path d="M24 24v13"/>
+    </g>
+  </symbol>
+  <symbol id="icon-likely_ai" viewBox="0 0 48 48">
+    <path d="M2 2h44v44H2z" fill="currentColor"/>
+    <path d="M10 10h8v8h-8zM30 10h8v8h-8zM20 20h8v8h-8zM10 30h8v8h-8zM30 30h8v8h-8z" fill="var(--card)"/>
+  </symbol>
+  <symbol id="icon-inconclusive" viewBox="0 0 48 48">
+    <path d="M24 2.5 45.5 24 24 45.5 2.5 24z" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M24 2.5V45.5L2.5 24z" fill="currentColor"/>
+  </symbol>
+  <symbol id="tone-human" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5.5" fill="currentColor"/></symbol>
+  <symbol id="tone-ai" viewBox="0 0 12 12"><path d="M1 1h10v10H1z" fill="currentColor"/></symbol>
+  <symbol id="tone-caution" viewBox="0 0 12 12"><path d="M6 0l6 6-6 6-6-6z" fill="currentColor"/></symbol>
+  <symbol id="tone-neutral" viewBox="0 0 12 12"><path d="M0 5h12v2H0z" fill="currentColor"/></symbol>
+</svg>
+
+<p id="status" class="sr" role="status" aria-live="polite"></p>
+<input id="picker" class="sr" type="file" tabindex="-1" aria-hidden="true" accept="image/*,.heic,.heif,.avif,.tif,.tiff">
+
+<main>
+  <section class="wall" aria-label="Examination">
+    <p class="mark" data-when="working result error" hidden>ArtReal</p>
+
+    <div class="hang">
+      <div class="picture">
+        <div class="frame">
+          <div class="mat">
+            <button id="drop" class="opening" type="button" data-when="empty">
+              <span class="opening-rest">
+                <span class="opening-title">Hang an image here</span>
+                <span class="opening-hint">Drop it anywhere, paste it, or click to choose a file</span>
+              </span>
+              <span class="opening-over">Let go to examine it</span>
+            </button>
+            <div class="artwork" data-when="working result error" hidden>
+              <canvas id="canvas" role="img"></canvas>
+              <div id="placeholder" class="placeholder" hidden>
+                <strong id="placeholder-title"></strong>
+                <span id="placeholder-detail"></span>
+              </div>
+              <div id="regions" class="regions" hidden></div>
+              <div class="raking" data-when="working" hidden></div>
+            </div>
+          </div>
+        </div>
+        <div id="reaction" class="reaction" hidden>
+          <button id="region-toggle" class="button on-wall" type="button" aria-pressed="false" aria-controls="regions">Show where the model reacted</button>
+          <p id="region-note" hidden>Each number is the raw model score for a larger, overlapping crop around that spot. It shows where the model reacted. It does not show edits, and it does not prove that any part is AI.</p>
+        </div>
+      </div>
+
+      <div class="label" data-when="empty">
+        <h1 class="name">ArtReal</h1>
+        <p class="purpose">Examines an image and tells you whether it was likely made by AI, likely made by a person, or impossible to call.</p>
+        <p>Artists are being accused of using AI on the strength of a hunch. ArtReal lays out separate kinds of evidence, admits doubt, and never calls a result proof.</p>
+        <p class="fine">Your image is examined in this server’s memory, then discarded. It is never saved, logged or passed to anyone else. Files up to 25 MB.</p>
+      </div>
+
+      <div class="label" data-when="working" hidden>
+        <h1 id="working-title" class="verdict-title" tabindex="-1">Under examination</h1>
+        <p id="working-file" class="tomb-title"></p>
+        <p>The model is scoring five versions of the image and nine areas within it. The file is also being checked for signed credentials, AI markers and metadata.</p>
+        <p class="fine"><span id="elapsed">0</span> seconds so far. Large files take longer.</p>
+        <p class="actions"><button id="cancel" class="button" type="button">Cancel</button></p>
+      </div>
+
+      <div id="verdict-label" class="label" data-when="result" hidden>
+        <div class="verdict">
+          <svg class="verdict-icon" aria-hidden="true"><use id="verdict-icon"></use></svg>
+          <h1 id="verdict-title" class="verdict-title" tabindex="-1"></h1>
+        </div>
+        <p id="headline" class="purpose"></p>
+        <p id="basis" class="basis"></p>
+        <div class="tomb">
+          <p id="tomb-title" class="tomb-title"></p>
+          <p id="tomb-medium"></p>
+          <p id="tomb-date"></p>
+          <p id="tomb-truth"></p>
+        </div>
+        <p class="actions">
+          <button id="again" class="button primary" type="button">Examine another</button>
+          <button id="download" class="button" type="button">Download JSON</button>
+          <button id="print" class="button" type="button">Print</button>
+        </p>
+      </div>
+
+      <div class="label" data-when="error" hidden>
+        <h1 id="error-title" class="verdict-title" tabindex="-1"></h1>
+        <p id="error-detail"></p>
+        <p class="fine">Nothing was judged, so this says nothing about the image.</p>
+        <p class="actions">
+          <button id="retry" class="button primary" type="button">Try again</button>
+          <button id="choose" class="button" type="button">Choose another image</button>
+        </p>
+      </div>
+    </div>
+
+    <section id="examples" class="salon" aria-labelledby="examples-title" hidden>
+      <h2 id="examples-title">Or examine one of these</h2>
+      <ul id="example-list"></ul>
+    </section>
+  </section>
+
+  <div class="report" data-when="result" hidden>
+    <section id="own-work" class="own-work" aria-labelledby="own-title">
+      <h2 id="own-title">Is this your own work?</h2>
+      <div>
+        <p id="own-intro" class="lead"></p>
+        <dl class="proofs">
+          <div><dt>Layered source files</dt><dd>The PSD, Procreate, Krita or Clip Studio file with its layers intact.</dd></div>
+          <div><dt>Process video</dt><dd>A timelapse or screen recording, even of part of the work.</dd></div>
+          <div><dt>Sketches</dt><dd>Thumbnails, studies and roughs, on paper or on screen.</dd></div>
+          <div><dt>Raw files</dt><dd>Camera raw files, or the original full-size scans.</dd></div>
+          <div><dt>Dated drafts</dt><dd>Earlier exports, messages or posts that show the piece changing over time.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section aria-labelledby="findings-title">
+      <h2 id="findings-title">Findings</h2>
+      <ul id="findings" class="findings"></ul>
+    </section>
+
+    <section aria-labelledby="score-title">
+      <h2 id="score-title">Model score</h2>
+      <div id="score" class="score">
+        <div class="gauge">
+          <p class="needle"><span id="needle-value"></span></p>
+          <div class="zones" role="img" id="zones"><span></span><span></span><span></span></div>
+          <p class="ends"><span>0</span><span>model score, not a probability</span><span>1</span></p>
+        </div>
+        <ul id="zone-key" class="zone-key"></ul>
+        <p id="score-note"></p>
+        <h3>Does the score hold when the image changes?</h3>
+        <ul id="views" class="views"></ul>
+        <p id="spread-note"></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="provenance-title">
+      <h2 id="provenance-title">Provenance</h2>
+      <div>
+        <p id="provenance-summary" class="lead"></p>
+        <h3>Content Credentials</h3>
+        <p id="credential-status" class="credential-status"></p>
+        <p id="credential-detail"></p>
+        <dl id="credential-facts" class="facts"></dl>
+        <h3>AI markers in the file</h3>
+        <div id="markers"></div>
+        <h3>Metadata</h3>
+        <div id="metadata"></div>
+      </div>
+    </section>
+
+    <section id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">Limitations</h2>
+      <ul id="limitations" class="limitations"></ul>
+    </section>
+  </div>
+
+  <div id="evaluation" class="report evaluation" hidden>
+    <section aria-labelledby="evaluation-title">
+      <h2 id="evaluation-title">How well does it work?</h2>
+      <div id="evaluation-body"></div>
+    </section>
+  </div>
+</main>
+
+<noscript><p class="noscript">ArtReal needs JavaScript to send your image for examination and show the report.</p></noscript>
+</body>
+</html>
