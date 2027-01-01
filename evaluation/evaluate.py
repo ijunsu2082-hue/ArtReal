@@ -1,18 +1,27 @@
 import csv
 import json
 import sys
-from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from calibrate import decide, head, load, sigmoid
-from metrics import auc, wilson
+from calibrate import CLOSE, decide, logits, sigmoid
 from common import DATA, ROOT
+from fresh import CONDITIONS
+from metrics import auc, tpr_at_fpr, wilson
 
-SEEN = ("gpt-image", "qwen-image")
-BASELINES = {"Community Forensics (threshold 0.5)": (1, 0.0), "Frontier Aug 2026 (its published threshold)": (0, 1.359375)}
+GROUPS = {
+    "t-docci": "Photographs", "t-digital": "Digital art", "t-sketch": "Sketches", "t-watercolor": "Watercolor", "t-ink": "Ink painting",
+    "t-civitai": "Community AI images", "t-judge": "New AI models", "t-checklist": "GPT Image", "t-midjourney7": "Midjourney 7",
+}
+NEVER_TRAINED = ("mai-image", "muse-image", "minimax")
+FRONTIER_CUT = 1.359375
+HISTORY = ROOT / "evaluation" / "history"
+NOTES = [
+    "Digital art is the weak spot. Almost every human image wrongly called AI was modern digital art, about 1 in 7 of those tested. Photographs, sketches, watercolors and ink paintings were almost never flagged.",
+    "Each image was checked at a matched size and compression, so file quality could not give the answer away. The detector and its limits were locked before this test.",
+]
 
 
 def rate(mask):
@@ -44,80 +53,85 @@ def three_way(y, verdict):
     }
 
 
-LOOKALIKE = ("AI painting, human-like", "Art styles", "Fantasy", "Characters")
-HUMAN_ART = ("Digital art", "Digital painting", "Illustration and print", "Traditional art")
-NOTES = [
-    "Most human images wrongly called AI were modern photographs. AI images that slipped through were often ink drawings, pencil sketches and vintage-style paintings.",
-    "Each image was checked at a matched size and compression, so file quality could not give the answer away. The detector's limits were set on different images and locked before this test.",
-]
-
-
 def verdict_row(name, verdict):
     return {"name": name, "n": len(verdict)} | {k: int((verdict == k).sum()) for k in ("likely_ai", "inconclusive", "likely_human")}
 
 
-def cpu_time(rows, count=20):
-    from PIL import Image, ImageOps
-    from artreal.detector import Detector
+def gather():
+    used = {s for f in (DATA / "big").glob("*.npz") for s in np.load(f)["sha"]}
+    used |= {r["sha256"] for f in (DATA / "manifests").glob("*.json") for r in json.loads(f.read_text(encoding="utf-8"))}
+    close, wide, swin, y, group, note, sha = [], [], [], [], [], [], []
+    for key, name in GROUPS.items():
+        d = np.load(DATA / "final" / f"{key}.npz")
+        keep = [i for i, s in enumerate(d["sha"]) if s not in used]
+        used.update(d["sha"])
+        if len(keep) < len(d["sha"]):
+            print(key, "dropped as already used:", len(d["sha"]) - len(keep))
+        close.append(d["close"][keep].astype(np.float32))
+        wide.append(d["wide"][keep].astype(np.float32))
+        swin.append(d["swin"][keep])
+        y += [int(d["y"])] * len(keep)
+        group += [name] * len(keep)
+        note += list(d["note"][keep])
+        sha += list(d["sha"][keep])
+    return np.concatenate(close), np.concatenate(wide), np.concatenate(swin), np.array(y), np.array(group), np.array(note), sha
 
-    detector, times = Detector(), []
-    for r in rows[:: max(1, len(rows) // count)][:count]:
-        img = ImageOps.exif_transpose(Image.open(DATA / "images" / r["file"])).convert("RGB")
-        times.append(detector.analyze(img)["inference_ms"])
-    return round(float(np.mean(times)))
+
+def frontier_head():
+    import onnx
+    from nets import FORENSIC
+
+    t = {i.name: onnx.numpy_helper.to_array(i) for i in onnx.load(str(FORENSIC)).graph.initializer if i.name.startswith("wrapped.head.")}
+    return t["wrapped.head.weight"].ravel().astype(np.float32), float(t["wrapped.head.bias"].ravel()[0])
 
 
 def main():
-    w, b, block = head()
+    close, wide, swin, y, group, note, sha = gather()
+    head = np.load(ROOT / "models" / "artreal-head.npz")
     t = json.loads((ROOT / "config" / "thresholds.json").read_text())
-    out = {"primary_condition": "standard", "conditions": {}, "thresholds": t, "training": json.loads((ROOT / "evaluation" / "training.json").read_text())}
-    for path in sorted((DATA / "embeddings").glob("test-*.npz")):
-        condition = path.stem.split("-", 1)[1]
-        rows, feats, logits = load("test", condition)
-        y = np.array([r["label"] for r in rows])
-        views = sigmoid(t["slope"] * (feats[:, :, block] @ w + b) + t["shift"])
+    old, old_t = np.load(HISTORY / "first-head.npz"), json.loads((HISTORY / "first-limits.json").read_text())
+    fw, fb = frontier_head()
+    out = {"primary_condition": "standard", "conditions": {}, "thresholds": t}
+    for c, condition in enumerate(CONDITIONS):
+        views = sigmoid(t["slope"] * logits(close[:, c], wide[:, c], head["weight"], float(head["bias"])) + t["shift"])
         verdict, score, spread = decide(views, t)
-        entry = binary(y, verdict == "likely_ai") | {"auc": round(auc(y, score), 4), "verdicts": three_way(y, verdict)}
-        out["conditions"][condition] = entry
+        out["conditions"][condition] = binary(y, verdict == "likely_ai") | {"auc": round(auc(y, score), 4), "verdicts": three_way(y, verdict)}
         if condition != "standard":
             continue
         out["metrics"] = binary(y, verdict == "likely_ai")
-        groups = defaultdict(list)
-        for i, r in enumerate(rows):
-            groups[("human", r["group"])].append(i) if r["label"] == 0 else groups[("ai", r["generator"])].append(i)
-        out["by_group"] = [
-            {"truth": k[0], "name": k[1], "n": len(i), "likely_ai": int((verdict[i] == "likely_ai").sum()),
-             "inconclusive": int((verdict[i] == "inconclusive").sum()), "likely_human": int((verdict[i] == "likely_human").sum())}
-            for k, i in sorted(groups.items())
-        ]
-        unseen = np.array([r["label"] == 1 and not str(r["generator"]).lower().replace(" ", "-").startswith(SEEN) for r in rows])
-        out["generators_never_trained_on"] = rate(verdict[unseen] == "likely_ai")
-        out["baselines"] = {
-            name: binary(y, logits[:, :, k].mean(1) >= cut) | {"auc": round(auc(y, logits[:, :, k].mean(1)), 4)}
-            for name, (k, cut) in BASELINES.items() if k < logits.shape[2]
+        first = sigmoid(old_t["slope"] * (close[:, c, :, :384] @ old["weight"] + old["bias"]) + old_t["shift"])
+        first_verdict, first_score, _ = decide(first, old_t)
+        second, second_t = np.load(HISTORY / "second-head.npz"), json.loads((HISTORY / "second-limits.json").read_text())
+        second_verdict, second_score, _ = decide(sigmoid(second_t["slope"] * logits(close[:, c], wide[:, c], second["weight"], float(second["bias"])) + second_t["shift"]), second_t)
+        frontier = (close[:, c, 0, :384] @ fw) + fb
+        rivals = {"ArtReal, first version": (first_score, first_verdict == "likely_ai"), "ArtReal, second version": (second_score, second_verdict == "likely_ai"), "Frontier Aug 2026": (frontier, frontier >= FRONTIER_CUT), "OpenFake SwinV2": (swin[:, c], swin[:, c] >= 0)}
+        out["baselines"] = {k: binary(y, flag) | {"auc": round(auc(y, s), 4)} for k, (s, flag) in rivals.items()}
+        out["same_false_alarms"] = {
+            k: {str(z): round(tpr_at_fpr(y, s, z)[0], 4) for z in (0.01, 0.02, 0.05)}
+            for k, s in {"ArtReal": score, **{k: v[0] for k, v in rivals.items()}}.items()
         }
-        look = [i for i, r in enumerate(rows) if r["group"] in LOOKALIKE]
-        out["human_lookalike_ai_art"] = three_way(y[look], verdict[look])["ai_caught"] | {
-            "inconclusive": int((verdict[look] == "inconclusive").sum()), "wrongly_cleared": int((verdict[look] == "likely_human").sum())}
-        art = np.array([r["label"] == 0 and r["group"] in HUMAN_ART for r in rows])
+        out["flagged_by_group"] = {k: {g: int(flag[group == g].sum()) for g in GROUPS.values()} for k, (s, flag) in rivals.items()}
+        out["by_group"] = [{"truth": "ai" if y[group == g][0] else "human"} | verdict_row(g, verdict[group == g]) for g in GROUPS.values()]
+        out["by_generator"] = [verdict_row(g, verdict[(group != "GPT Image") & (group != "Midjourney 7") & (y == 1) & (note == g)]) for g in sorted(set(note[np.isin(group, ["Community AI images", "New AI models"])]))]
+        unseen = (group == "Midjourney 7") | np.array([str(n).startswith(NEVER_TRAINED) for n in note])
+        out["generators_never_trained_on"] = rate(verdict[unseen] == "likely_ai")
+        art = (y == 0) & (group != "Photographs")
         out["human_art_wrongly_flagged"] = rate(verdict[art] == "likely_ai")
         out["summary"] = [
             verdict_row("Human art", verdict[art]), verdict_row("Human photographs", verdict[(y == 0) & ~art]),
-            verdict_row("All AI images", verdict[y == 1]), verdict_row("AI art that can pass as human", verdict[look]),
+            verdict_row("All AI images", verdict[y == 1]), verdict_row("AI models it never trained on", verdict[unseen]),
         ]
-        out["notes"] = NOTES
-        out["metrics"]["mean_inference_ms"] = cpu_time(rows)
         with open(ROOT / "evaluation" / "per_image.csv", "w", newline="", encoding="utf-8") as f:
-            c = csv.writer(f)
-            c.writerow(["file", "truth", "group", "generator", "verdict", "score", "spread", "lookalike_set", "title_or_prompt", "source_url"])
-            for i, r in enumerate(rows):
-                c.writerow([r["file"], "ai" if r["label"] else "human", r["group"], r["generator"] or "", verdict[i], round(float(score[i]), 4),
-                            round(float(spread[i]), 4), i in look, (r.get("prompt") or r.get("title") or "").replace("\n", " ")[:160], r.get("url", "")])
-    rows, feats, _ = load("partial", "standard")
-    verdict, _, _ = decide(sigmoid(t["slope"] * (feats[:, :, block] @ w + b) + t["shift"]), t)
-    out["photos_partly_edited_with_ai"] = verdict_row("Real photos edited with AI", verdict)
+            w = csv.writer(f)
+            w.writerow(["sha256", "truth", "group", "source", "verdict", "score", "spread"])
+            for i in range(len(y)):
+                w.writerow([sha[i], "ai" if y[i] else "human", group[i], note[i], verdict[i], round(float(score[i]), 4), round(float(spread[i]), 4)])
+    d = np.load(DATA / "practice" / "partial-standard.npz")
+    edited = logits(d["close"].astype(np.float32), d["wide"].astype(np.float32), head["weight"], float(head["bias"]))
+    out["photos_partly_edited_with_ai"] = verdict_row("Real photos edited with AI", decide(sigmoid(t["slope"] * edited + t["shift"]), t)[0])
+    out["notes"] = NOTES
     (ROOT / "evaluation" / "results.json").write_text(json.dumps(out, indent=1))
-    print(json.dumps({k: out[k] for k in ("metrics", "human_lookalike_ai_art", "generators_never_trained_on", "baselines", "by_group")}, indent=1))
+    print(json.dumps({k: out[k] for k in ("metrics", "baselines", "same_false_alarms", "summary", "flagged_by_group", "by_group", "by_generator")}))
     print({k: (v["auc"], v["recall"], v["false_positive_rate"], v["verdicts"]["ai_wrongly_cleared"]["rate"]) for k, v in out["conditions"].items()})
 
 

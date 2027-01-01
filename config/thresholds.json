@@ -1,9 +1,9 @@
 {
-  "ai_at": 0.781,
-  "human_at": 0.397,
+  "ai_at": 0.801,
+  "human_at": 0.417,
   "max_spread": 0.6,
   "calibrated": true,
-  "slope": 1.05482,
-  "shift": 0.00517,
-  "note": "Set on 356 tuning images so that at most 2% of human images are flagged and at most 5% of AI images are cleared. The final test images were not used."
+  "slope": 0.9684,
+  "shift": -0.18705,
+  "note": "Set on 2478 practice images so that at most 2% of human images are flagged and at most 5% of AI images are cleared. The final test images were not used."
 }

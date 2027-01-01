@@ -10,6 +10,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 MODEL_PATH = ROOT / "models" / "artreal.onnx"
+WHOLE_PATH = ROOT / "models" / "artreal-whole.onnx"
 THRESHOLDS_PATH = ROOT / "config" / "thresholds.json"
 RESIZE = 440
 CROP = 384
@@ -48,6 +49,22 @@ def to_array(img):
     return ((a - MEAN) / STD).transpose(2, 0, 1)
 
 
+def whole_array(img):
+    a = np.asarray(img.resize((CROP, CROP), Image.BILINEAR), dtype=np.float32) / 127.5 - 1.0
+    return a.transpose(2, 0, 1)
+
+
+def load_network(path):
+    opts = ort.SessionOptions()
+    opts.intra_op_num_threads = int(os.environ.get("ARTREAL_THREADS", "0"))
+    opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_BASIC
+    return ort.InferenceSession(str(path), opts, providers=["CPUExecutionProvider"])
+
+
+def run(session, array):
+    return session.run(None, {session.get_inputs()[0].name: array[None]})[0].item()
+
+
 def make_views(img):
     base = resize_short(img, RESIZE)
     half = img.resize((max(1, img.width // 2), max(1, img.height // 2)), Image.BILINEAR)
@@ -67,17 +84,13 @@ def make_tiles(img):
 
 
 class Detector:
-    def __init__(self, model_path=MODEL_PATH, thresholds_path=THRESHOLDS_PATH):
-        opts = ort.SessionOptions()
-        opts.intra_op_num_threads = int(os.environ.get("ARTREAL_THREADS", "0"))
-        self.session = ort.InferenceSession(
-            str(model_path), opts, providers=["CPUExecutionProvider"]
-        )
+    def __init__(self, model_path=MODEL_PATH, whole_path=WHOLE_PATH, thresholds_path=THRESHOLDS_PATH):
+        self.close = load_network(model_path)
+        self.whole = load_network(whole_path)
         self.thresholds = json.loads(Path(thresholds_path).read_text())
 
-    def logits(self, images):
-        name = self.session.get_inputs()[0].name
-        return np.array([self.session.run(None, {name: to_array(i)[None]})[0].item() for i in images])
+    def logits(self, images, overall):
+        return np.array([run(self.close, to_array(i)) for i in images]) + overall
 
     def verdict(self, score, spread):
         t = self.thresholds
@@ -92,8 +105,8 @@ class Detector:
     def analyze(self, img, regions=True):
         start = time.perf_counter()
         views = make_views(img)
-        logits = self.logits([v[2] for v in views])
-        scores = sigmoid(logits)
+        overall = run(self.whole, whole_array(img))
+        scores = sigmoid(self.logits([v[2] for v in views], overall))
         score = float(scores.mean())
         spread = float(scores.max() - scores.min())
         result = {
@@ -108,7 +121,7 @@ class Detector:
             "regions": None,
         }
         if regions:
-            tiles = sigmoid(self.logits(make_tiles(img)))
+            tiles = sigmoid(self.logits(make_tiles(img), overall))
             result["regions"] = {
                 "rows": GRID,
                 "cols": GRID,

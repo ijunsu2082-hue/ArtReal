@@ -22,29 +22,32 @@ Missing metadata is never held against an image, and uploads are never saved.
 
 ## How we built it
 
-The backend is Python and FastAPI, and the website is plain HTML, CSS and JavaScript. We started from an open MIT-licensed detector and trained our own decision layer on 1,775 images: museum art, photographs, digital paintings, and output from recent AI generators. It runs on a normal laptop CPU with no GPU. Content Credentials are checked with the C2PA library. AI coding tools helped us build it.
+The backend is Python and FastAPI, and the website is plain HTML, CSS and JavaScript. The detector joins two open networks: one trained to spot traces of AI, and Google's SigLIP 2, which looks at the whole picture. We trained our own decision layer on top of them with 21,937 images: museum art, sketches, digital art, phone and camera photos, and output from more than 50 AI models. It runs on a normal laptop CPU with no GPU. Content Credentials are checked with the C2PA library. AI coding tools helped us build it.
 
 ## Challenges we ran into
 
-Our first version was confident that a real 2015 digital painting by David Revoy was AI. The base model's listed "human" training images were stock photos, everyday photos and WikiArt, with no digital painting set. We added digital art uploaded before June 2022, when AI image generators became common, and split it by artist so no one appears in both training and testing. That same painting now comes back "inconclusive" instead of "likely AI".
+Our first version was confident that a real 2015 digital painting by David Revoy was AI. It had been trained on very little digital art. We added digital art uploaded before June 2022, when AI image generators became common. That painting now narrowly comes back "likely human". His other pages were among the images we used to set the limits, so this is not a test result.
+
+The worst bug was silent. A graphics card setting made one network give wrong numbers during training, and the results still looked good. We only caught it because we checked that the app and the training code gave the same score for the same image. They didn't, so we threw the data away and collected it all again.
 
 ## Accomplishments that we're proud of
 
-We locked every setting before opening the final test of 842 images. Results:
+We locked every setting before opening the final test of 1,255 images. We ran two open detectors on the same images.
 
-- **1 of 204** human artworks was wrongly called AI.
-- Across all human images, 4.6% were wrongly called AI. The detector we started from, at its published setting, wrongly flagged 23.0% of the same images.
-- We tested 103 AI images in human art styles: 64 caught, 22 inconclusive, 17 missed. Every result is published, including the misses.
+- **89.2% accuracy**, compared with 82.2% and 75.9% for the other two.
+- **6.0% of human images wrongly called AI**, compared with 26.2% and 41.1%.
+- **84.1% of AI images caught.** The others catch more (91.2% and 94.0%), but they accuse four to seven times as many people.
+- With every detector set to wrongly flag 5% of human images, ArtReal catches 80% of AI images. The others catch 61% and 42%.
 
-The cost is that ArtReal catches fewer AI images: 66.9%, compared with 84.7% for the detector we started from.
+Every result is published, including the mistakes.
 
 ## What we learned
 
-"Accuracy" hides who gets hurt. Two detectors can score about the same while one accuses five times as many real people. We also learned where ours fails: modern photographs get flagged too often, and AI ink drawings and pencil sketches slip through.
+"Accuracy" hides who gets hurt. Our errors are not spread evenly: photos, sketches, watercolors and ink paintings are almost never flagged, but 37 of 250 human digital artworks were. The other detectors flagged 155 and 185 of the same 250, so this is a hard problem for everyone, and it falls on the artists who get accused most.
 
 ## What's next for ArtReal
 
-Better handling of modern photos and line art, testing with working artists, and a way for artists to attach their sketches and process files to a result.
+Far more digital art in training, shared by artists who agree to it, testing with working artists, and a way for artists to attach their sketches and process files to a result.
 
 ## Built with
 

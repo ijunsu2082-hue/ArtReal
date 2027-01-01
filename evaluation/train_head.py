@@ -6,63 +6,74 @@ import numpy as np
 from sklearn.linear_model import LogisticRegression
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from calibrate import CLOSE, CONDITIONS, load
+from common import DATA, ROOT, load_rows
+
 from metrics import auc, tpr_at_fpr
-from common import DATA, ROOT
 
-CHOSEN = 0.003
-DIGITAL_WEIGHT = 3.0
-BLOCKS = {"frontier": slice(0, 384), "commfor": slice(384, 768), "both": slice(0, 768)}
-PENALTIES = [0.0003, 0.001, 0.003, 0.01, 0.03]
-PAIRS = [
-    ("h-cleveland", "a-gpt"), ("h-commons-a", "a-pref"), ("h-nypl", "a-seedream"),
-    ("h-nga", "a-nbpro"), ("h-commons-b", "a-qwen"), ("h-loc", "a-qwen"), ("h-digital", "a-pref"),
-]
+HUMAN_ART = ("Digital art", "Digital painting", "Illustration and print", "Traditional art")
+CHOICES = [(0.01, 1), (0.01, 4), (0.001, 4), (0.01, 10)]
+DIGITAL = ("h-opengameart", "h-digital-v1")
+SHARED = "test-newest"
 
 
-def load():
-    x, y, source = [], [], []
-    for path in sorted((DATA / "features").glob("[ah]-*.npz")):
-        d = np.load(path)
-        if len(d["x"]):
-            x.append(d["x"])
-            y += [int(d["y"])] * len(d["x"])
-            source += [path.stem] * len(d["x"])
-    return np.concatenate(x), np.array(y), np.array(source)
-
-
-def fit(x, y, source, c):
-    views = x.shape[1]
-    weight = np.where(source == "h-digital", DIGITAL_WEIGHT, 1.0)
-    model = LogisticRegression(alpha=1 / c, max_iter=500, class_weight="balanced")
-    model.fit(x.reshape(-1, x.shape[-1]), np.repeat(y, views), sample_weight=np.repeat(weight, views))
-    return model.coef_[0], float(model.intercept_[0])
+def gather():
+    seen = {r["sha256"] for s in ("dev", "test") for r in load_rows(s)}
+    seen |= {s for folder in ("fresh", "final") for f in (DATA / folder).glob("*.npz") for s in np.load(f)["sha"]}
+    plan, total = [], 0
+    for f in sorted((DATA / "big").glob("*.npz")):
+        if ".part" in f.name:
+            continue
+        d = np.load(f)
+        keep = []
+        for i, s in enumerate(d["sha"]):
+            if s not in seen:
+                seen.add(s)
+                keep.append(i)
+        plan.append((f, keep, int(d["y"])))
+        total += 2 * len(keep)
+    x, y, w, k = np.empty((total, 6912), np.float32), np.empty(total, int), np.empty(total), 0
+    digital = np.zeros(total, bool)
+    for f, keep, label in plan:
+        d = np.load(f)
+        close, wide, n = d["close"], d["wide"], len(keep)
+        for v in (0, 1):
+            x[k : k + n, :CLOSE] = close[keep, v].astype(np.float32).mean(1)
+            x[k : k + n, CLOSE:] = wide[keep, v]
+            y[k : k + n], w[k : k + n] = label, 1 / np.sqrt(n)
+            digital[k : k + n] = f.stem in DIGITAL
+            k += n
+    return x, y, w / w.mean(), digital, {f.stem: [label, len(keep)] for f, keep, label in plan}
 
 
 def main():
-    x, y, source = load()
-    x = x[:, :, BLOCKS["frontier"]]
-    report = []
-    for c in PENALTIES:
-        folds = []
-        for pair in PAIRS:
-            held = np.array([s.startswith(pair) for s in source])
-            if len(set(y[held])) < 2:
-                continue
-            w, b = fit(x[~held], y[~held], source[~held], c)
-            s = x[held][:, 0] @ w + b
-            folds.append((auc(y[held], s), tpr_at_fpr(y[held], s, 0.02)[0]))
-        mean = np.mean(folds, axis=0)
-        report.append({"C": c, "auc": round(float(mean[0]), 4), "caught_at_2pct_false_alarms": round(float(mean[1]), 4)})
-        print(report[-1])
-    w, b = fit(x, y, source, CHOSEN)
-    np.savez(ROOT / "models" / "artreal-head.npz", weight=w.astype(np.float32), bias=np.float32(b))
-    info = {
-        "features": "frontier", "C": CHOSEN, "held_out_source_results": report,
-        "human_images": int((y == 0).sum()), "ai_images": int((y == 1).sum()),
-        "sources": {str(s): int((source == s).sum()) for s in np.unique(source)},
-    }
-    (ROOT / "evaluation" / "training.json").write_text(json.dumps(info, indent=2))
-    print("trained on", info["human_images"], "human and", info["ai_images"], "AI images")
+    x, y, w, digital, sources = gather()
+    print("images", len(y) // 2, "human", int((y == 0).sum() // 2), "AI", int((y == 1).sum() // 2), flush=True)
+    mean, std = x.mean(0), x.std(0) + 1e-6
+    x -= mean
+    x /= std
+    practice = []
+    for c in CONDITIONS:
+        rows, close, wide = load(c)
+        ok = np.array([r["source"] != SHARED for r in rows])
+        practice.append((c, np.array([r["label"] for r in rows])[ok], ((np.c_[close.mean(1), wide] - mean) / std)[ok], np.isin([r["group"] for r in rows], HUMAN_ART)[ok], np.array([r["group"].startswith("Digital") for r in rows])[ok]))
+    results, best = {}, None
+    for c, boost in CHOICES:
+        m = LogisticRegression(alpha=1 / c, max_iter=150, class_weight="balanced").fit(x, y, sample_weight=np.where(digital, w * boost, w))
+        row = {}
+        for name, labels, p, art, dig in practice:
+            s = m.decision_function(p)
+            a, b = (labels == 1) | art, (labels == 1) | ~art
+            row[name] = {"auc": auc(labels, s), **{f"caught_at_{z}": tpr_at_fpr(labels, s, z)[0] for z in (0.01, 0.02, 0.05)}, "art_auc": auc(labels[a], s[a]), "photo_auc": auc(labels[b], s[b]), "digital_flagged_at_0.02": (s[dig] > tpr_at_fpr(labels, s, 0.02)[1]).mean()}
+            row[name] = {k: round(float(v), 4) for k, v in row[name].items()}
+            print(c, boost, name, row[name], flush=True)
+        results[f"C={c}, digital x{boost}"] = row
+        value = np.mean([r["caught_at_0.02"] for r in row.values()])
+        if best is None or value > best[0]:
+            best = (value, [c, boost], m.coef_[0] / std, float(m.intercept_[0] - (m.coef_[0] * mean / std).sum()))
+    np.savez(ROOT / "models" / "artreal-head.npz", weight=best[2], bias=best[3])
+    (ROOT / "evaluation" / "training.json").write_text(json.dumps({"images": len(y) // 2, "chosen": best[1], "sources": sources, "practice": results}, indent=1))
+    print("chosen", best[1])
 
 
 if __name__ == "__main__":

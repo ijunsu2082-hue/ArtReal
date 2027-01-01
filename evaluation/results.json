@@ -1,886 +1,774 @@
 {
  "primary_condition": "standard",
  "conditions": {
-  "cropped": {
-   "n": 842,
-   "accuracy": 0.772,
-   "precision": 0.9674,
-   "recall": 0.5933,
-   "f1": 0.7355,
-   "false_positive_rate": 0.023,
-   "false_negative_rate": 0.4067,
-   "false_positive_ci95": [
-    0.0121,
-    0.0431
-   ],
-   "confusion_matrix": {
-    "tp": 267,
-    "fp": 9,
-    "fn": 183,
-    "tn": 383
-   },
-   "auc": 0.9442,
-   "verdicts": {
-    "human_wrongly_flagged": {
-     "rate": 0.023,
-     "count": 9,
-     "n": 392,
-     "ci95": [
-      0.0121,
-      0.0431
-     ]
-    },
-    "human_cleared": {
-     "rate": 0.8367,
-     "count": 328,
-     "n": 392,
-     "ci95": [
-      0.7969,
-      0.87
-     ]
-    },
-    "human_inconclusive": {
-     "rate": 0.1403,
-     "count": 55,
-     "n": 392,
-     "ci95": [
-      0.1094,
-      0.1782
-     ]
-    },
-    "ai_caught": {
-     "rate": 0.5933,
-     "count": 267,
-     "n": 450,
-     "ci95": [
-      0.5473,
-      0.6377
-     ]
-    },
-    "ai_wrongly_cleared": {
-     "rate": 0.1022,
-     "count": 46,
-     "n": 450,
-     "ci95": [
-      0.0775,
-      0.1337
-     ]
-    },
-    "ai_inconclusive": {
-     "rate": 0.3044,
-     "count": 137,
-     "n": 450,
-     "ci95": [
-      0.2637,
-      0.3485
-     ]
-    },
-    "accuracy_when_decided": {
-     "rate": 0.9154,
-     "count": 595,
-     "n": 650,
-     "ci95": [
-      0.8915,
-      0.9344
-     ]
-    },
-    "share_decided": {
-     "rate": 0.772,
-     "count": 650,
-     "n": 842,
-     "ci95": [
-      0.7424,
-      0.799
-     ]
-    }
-   }
-  },
-  "edited": {
-   "n": 842,
-   "accuracy": 0.7648,
-   "precision": 0.9468,
-   "recall": 0.5933,
-   "f1": 0.7295,
-   "false_positive_rate": 0.0383,
-   "false_negative_rate": 0.4067,
-   "false_positive_ci95": [
-    0.0233,
-    0.0622
-   ],
-   "confusion_matrix": {
-    "tp": 267,
-    "fp": 15,
-    "fn": 183,
-    "tn": 377
-   },
-   "auc": 0.9325,
-   "verdicts": {
-    "human_wrongly_flagged": {
-     "rate": 0.0383,
-     "count": 15,
-     "n": 392,
-     "ci95": [
-      0.0233,
-      0.0622
-     ]
-    },
-    "human_cleared": {
-     "rate": 0.8061,
-     "count": 316,
-     "n": 392,
-     "ci95": [
-      0.7641,
-      0.8422
-     ]
-    },
-    "human_inconclusive": {
-     "rate": 0.1556,
-     "count": 61,
-     "n": 392,
-     "ci95": [
-      0.1231,
-      0.1948
-     ]
-    },
-    "ai_caught": {
-     "rate": 0.5933,
-     "count": 267,
-     "n": 450,
-     "ci95": [
-      0.5473,
-      0.6377
-     ]
-    },
-    "ai_wrongly_cleared": {
-     "rate": 0.1156,
-     "count": 52,
-     "n": 450,
-     "ci95": [
-      0.0892,
-      0.1484
-     ]
-    },
-    "ai_inconclusive": {
-     "rate": 0.2911,
-     "count": 131,
-     "n": 450,
-     "ci95": [
-      0.251,
-      0.3347
-     ]
-    },
-    "accuracy_when_decided": {
-     "rate": 0.8969,
-     "count": 583,
-     "n": 650,
-     "ci95": [
-      0.8712,
-      0.918
-     ]
-    },
-    "share_decided": {
-     "rate": 0.772,
-     "count": 650,
-     "n": 842,
-     "ci95": [
-      0.7424,
-      0.799
-     ]
-    }
-   }
-  },
   "original": {
-   "n": 842,
-   "accuracy": 0.8052,
-   "precision": 0.9583,
-   "recall": 0.6644,
-   "f1": 0.7848,
-   "false_positive_rate": 0.0332,
-   "false_negative_rate": 0.3356,
+   "n": 1255,
+   "accuracy": 0.9076,
+   "precision": 0.9405,
+   "recall": 0.8628,
+   "f1": 0.9,
+   "false_positive_rate": 0.0508,
+   "false_negative_rate": 0.1372,
    "false_positive_ci95": [
-    0.0195,
-    0.0559
+    0.0364,
+    0.0704
    ],
    "confusion_matrix": {
-    "tp": 299,
-    "fp": 13,
-    "fn": 151,
-    "tn": 379
+    "tp": 522,
+    "fp": 33,
+    "fn": 83,
+    "tn": 617
    },
-   "auc": 0.9469,
+   "auc": 0.9608,
    "verdicts": {
     "human_wrongly_flagged": {
-     "rate": 0.0332,
-     "count": 13,
-     "n": 392,
+     "rate": 0.0508,
+     "count": 33,
+     "n": 650,
      "ci95": [
-      0.0195,
-      0.0559
+      0.0364,
+      0.0704
      ]
     },
     "human_cleared": {
-     "rate": 0.7934,
-     "count": 311,
-     "n": 392,
+     "rate": 0.8015,
+     "count": 521,
+     "n": 650,
      "ci95": [
-      0.7505,
-      0.8305
+      0.7691,
+      0.8304
      ]
     },
     "human_inconclusive": {
-     "rate": 0.1735,
-     "count": 68,
-     "n": 392,
+     "rate": 0.1477,
+     "count": 96,
+     "n": 650,
      "ci95": [
-      0.1392,
-      0.2141
+      0.1225,
+      0.177
      ]
     },
     "ai_caught": {
-     "rate": 0.6644,
-     "count": 299,
-     "n": 450,
+     "rate": 0.8628,
+     "count": 522,
+     "n": 605,
      "ci95": [
-      0.6196,
-      0.7065
+      0.8331,
+      0.8879
      ]
     },
     "ai_wrongly_cleared": {
-     "rate": 0.08,
-     "count": 36,
-     "n": 450,
+     "rate": 0.0529,
+     "count": 32,
+     "n": 605,
      "ci95": [
-      0.0583,
-      0.1088
+      0.0377,
+      0.0737
      ]
     },
     "ai_inconclusive": {
-     "rate": 0.2556,
-     "count": 115,
-     "n": 450,
+     "rate": 0.0843,
+     "count": 51,
+     "n": 605,
      "ci95": [
-      0.2174,
-      0.2978
+      0.0647,
+      0.1091
      ]
     },
     "accuracy_when_decided": {
-     "rate": 0.9256,
-     "count": 610,
-     "n": 659,
+     "rate": 0.9413,
+     "count": 1043,
+     "n": 1108,
      "ci95": [
-      0.9031,
-      0.9433
+      0.9259,
+      0.9537
      ]
     },
     "share_decided": {
-     "rate": 0.7827,
-     "count": 659,
-     "n": 842,
+     "rate": 0.8829,
+     "count": 1108,
+     "n": 1255,
      "ci95": [
-      0.7536,
-      0.8092
-     ]
-    }
-   }
-  },
-  "screenshot": {
-   "n": 842,
-   "accuracy": 0.7078,
-   "precision": 0.9951,
-   "recall": 0.4556,
-   "f1": 0.625,
-   "false_positive_rate": 0.0026,
-   "false_negative_rate": 0.5444,
-   "false_positive_ci95": [
-    0.0005,
-    0.0143
-   ],
-   "confusion_matrix": {
-    "tp": 205,
-    "fp": 1,
-    "fn": 245,
-    "tn": 391
-   },
-   "auc": 0.946,
-   "verdicts": {
-    "human_wrongly_flagged": {
-     "rate": 0.0026,
-     "count": 1,
-     "n": 392,
-     "ci95": [
-      0.0005,
-      0.0143
-     ]
-    },
-    "human_cleared": {
-     "rate": 0.8903,
-     "count": 349,
-     "n": 392,
-     "ci95": [
-      0.8555,
-      0.9175
-     ]
-    },
-    "human_inconclusive": {
-     "rate": 0.1071,
-     "count": 42,
-     "n": 392,
-     "ci95": [
-      0.0802,
-      0.1417
-     ]
-    },
-    "ai_caught": {
-     "rate": 0.4556,
-     "count": 205,
-     "n": 450,
-     "ci95": [
-      0.4101,
-      0.5018
-     ]
-    },
-    "ai_wrongly_cleared": {
-     "rate": 0.1911,
-     "count": 86,
-     "n": 450,
-     "ci95": [
-      0.1575,
-      0.23
-     ]
-    },
-    "ai_inconclusive": {
-     "rate": 0.3533,
-     "count": 159,
-     "n": 450,
-     "ci95": [
-      0.3106,
-      0.3986
-     ]
-    },
-    "accuracy_when_decided": {
-     "rate": 0.8643,
-     "count": 554,
-     "n": 641,
-     "ci95": [
-      0.8356,
-      0.8886
-     ]
-    },
-    "share_decided": {
-     "rate": 0.7613,
-     "count": 641,
-     "n": 842,
-     "ci95": [
-      0.7313,
-      0.7888
-     ]
-    }
-   }
-  },
-  "social": {
-   "n": 842,
-   "accuracy": 0.7625,
-   "precision": 0.934,
-   "recall": 0.5978,
-   "f1": 0.729,
-   "false_positive_rate": 0.0485,
-   "false_negative_rate": 0.4022,
-   "false_positive_ci95": [
-    0.0312,
-    0.0745
-   ],
-   "confusion_matrix": {
-    "tp": 269,
-    "fp": 19,
-    "fn": 181,
-    "tn": 373
-   },
-   "auc": 0.918,
-   "verdicts": {
-    "human_wrongly_flagged": {
-     "rate": 0.0485,
-     "count": 19,
-     "n": 392,
-     "ci95": [
-      0.0312,
-      0.0745
-     ]
-    },
-    "human_cleared": {
-     "rate": 0.8163,
-     "count": 320,
-     "n": 392,
-     "ci95": [
-      0.775,
-      0.8515
-     ]
-    },
-    "human_inconclusive": {
-     "rate": 0.1352,
-     "count": 53,
-     "n": 392,
-     "ci95": [
-      0.1049,
-      0.1726
-     ]
-    },
-    "ai_caught": {
-     "rate": 0.5978,
-     "count": 269,
-     "n": 450,
-     "ci95": [
-      0.5518,
-      0.6421
-     ]
-    },
-    "ai_wrongly_cleared": {
-     "rate": 0.1511,
-     "count": 68,
-     "n": 450,
-     "ci95": [
-      0.121,
-      0.1871
-     ]
-    },
-    "ai_inconclusive": {
-     "rate": 0.2511,
-     "count": 113,
-     "n": 450,
-     "ci95": [
-      0.2133,
-      0.2932
-     ]
-    },
-    "accuracy_when_decided": {
-     "rate": 0.8713,
-     "count": 589,
-     "n": 676,
-     "ci95": [
-      0.8439,
-      0.8945
-     ]
-    },
-    "share_decided": {
-     "rate": 0.8029,
-     "count": 676,
-     "n": 842,
-     "ci95": [
-      0.7746,
-      0.8283
+      0.8639,
+      0.8995
      ]
     }
    }
   },
   "standard": {
-   "n": 842,
-   "accuracy": 0.8017,
-   "precision": 0.9436,
-   "recall": 0.6689,
-   "f1": 0.7828,
-   "false_positive_rate": 0.0459,
-   "false_negative_rate": 0.3311,
+   "n": 1255,
+   "accuracy": 0.8924,
+   "precision": 0.9288,
+   "recall": 0.8413,
+   "f1": 0.8829,
+   "false_positive_rate": 0.06,
+   "false_negative_rate": 0.1587,
    "false_positive_ci95": [
-    0.0292,
-    0.0714
+    0.0442,
+    0.081
    ],
    "confusion_matrix": {
-    "tp": 301,
-    "fp": 18,
-    "fn": 149,
-    "tn": 374
+    "tp": 509,
+    "fp": 39,
+    "fn": 96,
+    "tn": 611
    },
-   "auc": 0.9359,
+   "auc": 0.9542,
    "verdicts": {
     "human_wrongly_flagged": {
-     "rate": 0.0459,
-     "count": 18,
-     "n": 392,
+     "rate": 0.06,
+     "count": 39,
+     "n": 650,
      "ci95": [
-      0.0292,
-      0.0714
+      0.0442,
+      0.081
      ]
     },
     "human_cleared": {
-     "rate": 0.7985,
-     "count": 313,
-     "n": 392,
+     "rate": 0.7923,
+     "count": 515,
+     "n": 650,
      "ci95": [
-      0.7559,
-      0.8352
+      0.7594,
+      0.8217
      ]
     },
     "human_inconclusive": {
-     "rate": 0.1556,
-     "count": 61,
-     "n": 392,
+     "rate": 0.1477,
+     "count": 96,
+     "n": 650,
      "ci95": [
-      0.1231,
-      0.1948
+      0.1225,
+      0.177
      ]
     },
     "ai_caught": {
-     "rate": 0.6689,
-     "count": 301,
-     "n": 450,
+     "rate": 0.8413,
+     "count": 509,
+     "n": 605,
      "ci95": [
-      0.6241,
-      0.7108
+      0.8101,
+      0.8683
      ]
     },
     "ai_wrongly_cleared": {
-     "rate": 0.0889,
-     "count": 40,
-     "n": 450,
+     "rate": 0.0579,
+     "count": 35,
+     "n": 605,
      "ci95": [
-      0.066,
-      0.1188
+      0.0419,
+      0.0794
      ]
     },
     "ai_inconclusive": {
-     "rate": 0.2422,
-     "count": 109,
-     "n": 450,
+     "rate": 0.1008,
+     "count": 61,
+     "n": 605,
      "ci95": [
-      0.2049,
-      0.2839
+      0.0793,
+      0.1274
      ]
     },
     "accuracy_when_decided": {
-     "rate": 0.9137,
-     "count": 614,
-     "n": 672,
+     "rate": 0.9326,
+     "count": 1024,
+     "n": 1098,
      "ci95": [
-      0.89,
-      0.9326
+      0.9162,
+      0.946
      ]
     },
     "share_decided": {
-     "rate": 0.7981,
-     "count": 672,
-     "n": 842,
+     "rate": 0.8749,
+     "count": 1098,
+     "n": 1255,
      "ci95": [
-      0.7697,
-      0.8238
+      0.8554,
+      0.8921
+     ]
+    }
+   }
+  },
+  "social": {
+   "n": 1255,
+   "accuracy": 0.8773,
+   "precision": 0.9247,
+   "recall": 0.8116,
+   "f1": 0.8644,
+   "false_positive_rate": 0.0615,
+   "false_negative_rate": 0.1884,
+   "false_positive_ci95": [
+    0.0455,
+    0.0827
+   ],
+   "confusion_matrix": {
+    "tp": 491,
+    "fp": 40,
+    "fn": 114,
+    "tn": 610
+   },
+   "auc": 0.9501,
+   "verdicts": {
+    "human_wrongly_flagged": {
+     "rate": 0.0615,
+     "count": 40,
+     "n": 650,
+     "ci95": [
+      0.0455,
+      0.0827
+     ]
+    },
+    "human_cleared": {
+     "rate": 0.8031,
+     "count": 522,
+     "n": 650,
+     "ci95": [
+      0.7708,
+      0.8318
+     ]
+    },
+    "human_inconclusive": {
+     "rate": 0.1354,
+     "count": 88,
+     "n": 650,
+     "ci95": [
+      0.1112,
+      0.1638
+     ]
+    },
+    "ai_caught": {
+     "rate": 0.8116,
+     "count": 491,
+     "n": 605,
+     "ci95": [
+      0.7785,
+      0.8407
+     ]
+    },
+    "ai_wrongly_cleared": {
+     "rate": 0.0579,
+     "count": 35,
+     "n": 605,
+     "ci95": [
+      0.0419,
+      0.0794
+     ]
+    },
+    "ai_inconclusive": {
+     "rate": 0.1306,
+     "count": 79,
+     "n": 605,
+     "ci95": [
+      0.106,
+      0.1598
+     ]
+    },
+    "accuracy_when_decided": {
+     "rate": 0.9311,
+     "count": 1013,
+     "n": 1088,
+     "ci95": [
+      0.9144,
+      0.9447
+     ]
+    },
+    "share_decided": {
+     "rate": 0.8669,
+     "count": 1088,
+     "n": 1255,
+     "ci95": [
+      0.847,
+      0.8846
+     ]
+    }
+   }
+  },
+  "screenshot": {
+   "n": 1255,
+   "accuracy": 0.8924,
+   "precision": 0.9368,
+   "recall": 0.8331,
+   "f1": 0.8819,
+   "false_positive_rate": 0.0523,
+   "false_negative_rate": 0.1669,
+   "false_positive_ci95": [
+    0.0377,
+    0.0722
+   ],
+   "confusion_matrix": {
+    "tp": 504,
+    "fp": 34,
+    "fn": 101,
+    "tn": 616
+   },
+   "auc": 0.9585,
+   "verdicts": {
+    "human_wrongly_flagged": {
+     "rate": 0.0523,
+     "count": 34,
+     "n": 650,
+     "ci95": [
+      0.0377,
+      0.0722
+     ]
+    },
+    "human_cleared": {
+     "rate": 0.8185,
+     "count": 532,
+     "n": 650,
+     "ci95": [
+      0.787,
+      0.8462
+     ]
+    },
+    "human_inconclusive": {
+     "rate": 0.1292,
+     "count": 84,
+     "n": 650,
+     "ci95": [
+      0.1056,
+      0.1572
+     ]
+    },
+    "ai_caught": {
+     "rate": 0.8331,
+     "count": 504,
+     "n": 605,
+     "ci95": [
+      0.8013,
+      0.8607
+     ]
+    },
+    "ai_wrongly_cleared": {
+     "rate": 0.0545,
+     "count": 33,
+     "n": 605,
+     "ci95": [
+      0.0391,
+      0.0756
+     ]
+    },
+    "ai_inconclusive": {
+     "rate": 0.1124,
+     "count": 68,
+     "n": 605,
+     "ci95": [
+      0.0896,
+      0.1401
+     ]
+    },
+    "accuracy_when_decided": {
+     "rate": 0.9393,
+     "count": 1036,
+     "n": 1103,
+     "ci95": [
+      0.9236,
+      0.9519
+     ]
+    },
+    "share_decided": {
+     "rate": 0.8789,
+     "count": 1103,
+     "n": 1255,
+     "ci95": [
+      0.8597,
+      0.8958
+     ]
+    }
+   }
+  },
+  "cropped": {
+   "n": 1255,
+   "accuracy": 0.8781,
+   "precision": 0.9484,
+   "recall": 0.7901,
+   "f1": 0.862,
+   "false_positive_rate": 0.04,
+   "false_negative_rate": 0.2099,
+   "false_positive_ci95": [
+    0.0274,
+    0.058
+   ],
+   "confusion_matrix": {
+    "tp": 478,
+    "fp": 26,
+    "fn": 127,
+    "tn": 624
+   },
+   "auc": 0.9639,
+   "verdicts": {
+    "human_wrongly_flagged": {
+     "rate": 0.04,
+     "count": 26,
+     "n": 650,
+     "ci95": [
+      0.0274,
+      0.058
+     ]
+    },
+    "human_cleared": {
+     "rate": 0.84,
+     "count": 546,
+     "n": 650,
+     "ci95": [
+      0.8098,
+      0.8662
+     ]
+    },
+    "human_inconclusive": {
+     "rate": 0.12,
+     "count": 78,
+     "n": 650,
+     "ci95": [
+      0.0972,
+      0.1472
+     ]
+    },
+    "ai_caught": {
+     "rate": 0.7901,
+     "count": 478,
+     "n": 605,
+     "ci95": [
+      0.7559,
+      0.8207
+     ]
+    },
+    "ai_wrongly_cleared": {
+     "rate": 0.0479,
+     "count": 29,
+     "n": 605,
+     "ci95": [
+      0.0336,
+      0.068
+     ]
+    },
+    "ai_inconclusive": {
+     "rate": 0.162,
+     "count": 98,
+     "n": 605,
+     "ci95": [
+      0.1348,
+      0.1935
+     ]
+    },
+    "accuracy_when_decided": {
+     "rate": 0.949,
+     "count": 1024,
+     "n": 1079,
+     "ci95": [
+      0.9342,
+      0.9606
+     ]
+    },
+    "share_decided": {
+     "rate": 0.8598,
+     "count": 1079,
+     "n": 1255,
+     "ci95": [
+      0.8394,
+      0.8779
+     ]
+    }
+   }
+  },
+  "edited": {
+   "n": 1255,
+   "accuracy": 0.8805,
+   "precision": 0.9284,
+   "recall": 0.8149,
+   "f1": 0.868,
+   "false_positive_rate": 0.0585,
+   "false_negative_rate": 0.1851,
+   "false_positive_ci95": [
+    0.0429,
+    0.0792
+   ],
+   "confusion_matrix": {
+    "tp": 493,
+    "fp": 38,
+    "fn": 112,
+    "tn": 612
+   },
+   "auc": 0.9559,
+   "verdicts": {
+    "human_wrongly_flagged": {
+     "rate": 0.0585,
+     "count": 38,
+     "n": 650,
+     "ci95": [
+      0.0429,
+      0.0792
+     ]
+    },
+    "human_cleared": {
+     "rate": 0.8138,
+     "count": 529,
+     "n": 650,
+     "ci95": [
+      0.7821,
+      0.8419
+     ]
+    },
+    "human_inconclusive": {
+     "rate": 0.1277,
+     "count": 83,
+     "n": 650,
+     "ci95": [
+      0.1042,
+      0.1556
+     ]
+    },
+    "ai_caught": {
+     "rate": 0.8149,
+     "count": 493,
+     "n": 605,
+     "ci95": [
+      0.782,
+      0.8438
+     ]
+    },
+    "ai_wrongly_cleared": {
+     "rate": 0.0529,
+     "count": 32,
+     "n": 605,
+     "ci95": [
+      0.0377,
+      0.0737
+     ]
+    },
+    "ai_inconclusive": {
+     "rate": 0.1322,
+     "count": 80,
+     "n": 605,
+     "ci95": [
+      0.1075,
+      0.1616
+     ]
+    },
+    "accuracy_when_decided": {
+     "rate": 0.9359,
+     "count": 1022,
+     "n": 1092,
+     "ci95": [
+      0.9198,
+      0.949
+     ]
+    },
+    "share_decided": {
+     "rate": 0.8701,
+     "count": 1092,
+     "n": 1255,
+     "ci95": [
+      0.8504,
+      0.8876
      ]
     }
    }
   }
  },
  "thresholds": {
-  "ai_at": 0.781,
-  "human_at": 0.397,
+  "ai_at": 0.801,
+  "human_at": 0.417,
   "max_spread": 0.6,
   "calibrated": true,
-  "slope": 1.05482,
-  "shift": 0.00517,
-  "note": "Set on 356 tuning images so that at most 2% of human images are flagged and at most 5% of AI images are cleared. The final test images were not used."
- },
- "training": {
-  "features": "frontier",
-  "C": 0.003,
-  "held_out_source_results": [
-   {
-    "C": 0.0003,
-    "auc": 0.9443,
-    "caught_at_2pct_false_alarms": 0.6898
-   },
-   {
-    "C": 0.001,
-    "auc": 0.9439,
-    "caught_at_2pct_false_alarms": 0.6581
-   },
-   {
-    "C": 0.003,
-    "auc": 0.941,
-    "caught_at_2pct_false_alarms": 0.6029
-   },
-   {
-    "C": 0.01,
-    "auc": 0.936,
-    "caught_at_2pct_false_alarms": 0.5505
-   },
-   {
-    "C": 0.03,
-    "auc": 0.931,
-    "caught_at_2pct_false_alarms": 0.5135
-   }
-  ],
-  "human_images": 885,
-  "ai_images": 890,
-  "sources": {
-   "a-gpt": 230,
-   "a-nbpro": 90,
-   "a-pref": 240,
-   "a-qwen-square": 60,
-   "a-qwen-tall": 90,
-   "a-qwen-wide": 90,
-   "a-seedream": 90,
-   "h-cleveland": 180,
-   "h-commons-a": 108,
-   "h-commons-b": 180,
-   "h-digital": 77,
-   "h-loc": 50,
-   "h-nga": 130,
-   "h-nga-photo": 60,
-   "h-nypl": 100
-  }
+  "slope": 0.9684,
+  "shift": -0.18705,
+  "note": "Set on 2478 practice images so that at most 2% of human images are flagged and at most 5% of AI images are cleared. The final test images were not used."
  },
  "metrics": {
-  "n": 842,
-  "accuracy": 0.8017,
-  "precision": 0.9436,
-  "recall": 0.6689,
-  "f1": 0.7828,
-  "false_positive_rate": 0.0459,
-  "false_negative_rate": 0.3311,
+  "n": 1255,
+  "accuracy": 0.8924,
+  "precision": 0.9288,
+  "recall": 0.8413,
+  "f1": 0.8829,
+  "false_positive_rate": 0.06,
+  "false_negative_rate": 0.1587,
   "false_positive_ci95": [
-   0.0292,
-   0.0714
+   0.0442,
+   0.081
   ],
   "confusion_matrix": {
-   "tp": 301,
-   "fp": 18,
-   "fn": 149,
-   "tn": 374
+   "tp": 509,
+   "fp": 39,
+   "fn": 96,
+   "tn": 611
+  }
+ },
+ "baselines": {
+  "ArtReal, first version": {
+   "n": 1255,
+   "accuracy": 0.7761,
+   "precision": 0.8522,
+   "recall": 0.6479,
+   "f1": 0.7362,
+   "false_positive_rate": 0.1046,
+   "false_negative_rate": 0.3521,
+   "false_positive_ci95": [
+    0.0834,
+    0.1305
+   ],
+   "confusion_matrix": {
+    "tp": 392,
+    "fp": 68,
+    "fn": 213,
+    "tn": 582
+   },
+   "auc": 0.8735
   },
-  "mean_inference_ms": 2773
+  "ArtReal, second version": {
+   "n": 1255,
+   "accuracy": 0.8829,
+   "precision": 0.8935,
+   "recall": 0.8595,
+   "f1": 0.8762,
+   "false_positive_rate": 0.0954,
+   "false_negative_rate": 0.1405,
+   "false_positive_ci95": [
+    0.0751,
+    0.1204
+   ],
+   "confusion_matrix": {
+    "tp": 520,
+    "fp": 62,
+    "fn": 85,
+    "tn": 588
+   },
+   "auc": 0.9456
+  },
+  "Frontier Aug 2026": {
+   "n": 1255,
+   "accuracy": 0.7586,
+   "precision": 0.6806,
+   "recall": 0.9405,
+   "f1": 0.7897,
+   "false_positive_rate": 0.4108,
+   "false_negative_rate": 0.0595,
+   "false_positive_ci95": [
+    0.3736,
+    0.449
+   ],
+   "confusion_matrix": {
+    "tp": 569,
+    "fp": 267,
+    "fn": 36,
+    "tn": 383
+   },
+   "auc": 0.8682
+  },
+  "OpenFake SwinV2": {
+   "n": 1255,
+   "accuracy": 0.8223,
+   "precision": 0.7645,
+   "recall": 0.9124,
+   "f1": 0.832,
+   "false_positive_rate": 0.2615,
+   "false_negative_rate": 0.0876,
+   "false_positive_ci95": [
+    0.2292,
+    0.2967
+   ],
+   "confusion_matrix": {
+    "tp": 552,
+    "fp": 170,
+    "fn": 53,
+    "tn": 480
+   },
+   "auc": 0.9195
+  }
+ },
+ "same_false_alarms": {
+  "ArtReal": {
+   "0.01": 0.4397,
+   "0.02": 0.5736,
+   "0.05": 0.8017
+  },
+  "ArtReal, first version": {
+   "0.01": 0.3669,
+   "0.02": 0.4298,
+   "0.05": 0.5223
+  },
+  "ArtReal, second version": {
+   "0.01": 0.3686,
+   "0.02": 0.5702,
+   "0.05": 0.7091
+  },
+  "Frontier Aug 2026": {
+   "0.01": 0.1223,
+   "0.02": 0.2926,
+   "0.05": 0.4231
+  },
+  "OpenFake SwinV2": {
+   "0.01": 0.2843,
+   "0.02": 0.3802,
+   "0.05": 0.6099
+  }
+ },
+ "flagged_by_group": {
+  "ArtReal, first version": {
+   "Photographs": 47,
+   "Digital art": 20,
+   "Sketches": 0,
+   "Watercolor": 1,
+   "Ink painting": 0,
+   "Community AI images": 212,
+   "New AI models": 126,
+   "GPT Image": 21,
+   "Midjourney 7": 33
+  },
+  "ArtReal, second version": {
+   "Photographs": 4,
+   "Digital art": 57,
+   "Sketches": 0,
+   "Watercolor": 0,
+   "Ink painting": 1,
+   "Community AI images": 267,
+   "New AI models": 147,
+   "GPT Image": 27,
+   "Midjourney 7": 79
+  },
+  "Frontier Aug 2026": {
+   "Photographs": 42,
+   "Digital art": 185,
+   "Sketches": 17,
+   "Watercolor": 7,
+   "Ink painting": 16,
+   "Community AI images": 281,
+   "New AI models": 168,
+   "GPT Image": 29,
+   "Midjourney 7": 91
+  },
+  "OpenFake SwinV2": {
+   "Photographs": 1,
+   "Digital art": 155,
+   "Sketches": 7,
+   "Watercolor": 5,
+   "Ink painting": 2,
+   "Community AI images": 289,
+   "New AI models": 138,
+   "GPT Image": 29,
+   "Midjourney 7": 96
+  }
  },
  "by_group": [
   {
-   "truth": "ai",
-   "name": "FLUX 3 Image",
-   "n": 1,
+   "truth": "human",
+   "name": "Photographs",
+   "n": 250,
    "likely_ai": 1,
-   "inconclusive": 0,
-   "likely_human": 0
-  },
-  {
-   "truth": "ai",
-   "name": "FLUX.1 Krea [dev]",
-   "n": 1,
-   "likely_ai": 0,
-   "inconclusive": 1,
-   "likely_human": 0
-  },
-  {
-   "truth": "ai",
-   "name": "GPT Image 2.5 (Flare)",
-   "n": 7,
-   "likely_ai": 6,
-   "inconclusive": 0,
-   "likely_human": 1
-  },
-  {
-   "truth": "ai",
-   "name": "GPT Image 2.5 (Sunburst)",
-   "n": 10,
-   "likely_ai": 7,
-   "inconclusive": 2,
-   "likely_human": 1
-  },
-  {
-   "truth": "ai",
-   "name": "GPT Image 2.6 (Flare)",
-   "n": 2,
-   "likely_ai": 2,
-   "inconclusive": 0,
-   "likely_human": 0
-  },
-  {
-   "truth": "ai",
-   "name": "GPT Image 2.6 (Sunburst)",
-   "n": 1,
-   "likely_ai": 1,
-   "inconclusive": 0,
-   "likely_human": 0
-  },
-  {
-   "truth": "ai",
-   "name": "Grok Image Imagine 2.0 (Medium)",
-   "n": 9,
-   "likely_ai": 8,
-   "inconclusive": 0,
-   "likely_human": 1
-  },
-  {
-   "truth": "ai",
-   "name": "Grok Image Imagine 2.0 (Thinking)",
-   "n": 5,
-   "likely_ai": 5,
-   "inconclusive": 0,
-   "likely_human": 0
-  },
-  {
-   "truth": "ai",
-   "name": "Grok Imagine Image",
-   "n": 9,
-   "likely_ai": 8,
-   "inconclusive": 0,
-   "likely_human": 1
-  },
-  {
-   "truth": "ai",
-   "name": "Grok Imagine Image (quality)",
-   "n": 9,
-   "likely_ai": 3,
-   "inconclusive": 4,
-   "likely_human": 2
-  },
-  {
-   "truth": "ai",
-   "name": "Grok Imagine Image 2.0",
-   "n": 3,
-   "likely_ai": 3,
-   "inconclusive": 0,
-   "likely_human": 0
-  },
-  {
-   "truth": "ai",
-   "name": "HiDream O1",
-   "n": 8,
-   "likely_ai": 7,
-   "inconclusive": 1,
-   "likely_human": 0
-  },
-  {
-   "truth": "ai",
-   "name": "HiDream-O1-Image-2",
-   "n": 2,
-   "likely_ai": 0,
-   "inconclusive": 2,
-   "likely_human": 0
-  },
-  {
-   "truth": "ai",
-   "name": "Ideogram 4.0 Quality",
-   "n": 5,
-   "likely_ai": 3,
-   "inconclusive": 2,
-   "likely_human": 0
-  },
-  {
-   "truth": "ai",
-   "name": "Ideogram 4.5 Quality",
-   "n": 3,
-   "likely_ai": 2,
-   "inconclusive": 1,
-   "likely_human": 0
-  },
-  {
-   "truth": "ai",
-   "name": "Ideogram 4.6 Quality",
-   "n": 2,
-   "likely_ai": 1,
-   "inconclusive": 1,
-   "likely_human": 0
-  },
-  {
-   "truth": "ai",
-   "name": "Recraft V4.1 Utility Pro",
-   "n": 8,
-   "likely_ai": 6,
-   "inconclusive": 1,
-   "likely_human": 1
-  },
-  {
-   "truth": "ai",
-   "name": "Reve 2.1",
-   "n": 6,
-   "likely_ai": 2,
-   "inconclusive": 3,
-   "likely_human": 1
-  },
-  {
-   "truth": "ai",
-   "name": "Seedream 5.5",
-   "n": 1,
-   "likely_ai": 1,
-   "inconclusive": 0,
-   "likely_human": 0
-  },
-  {
-   "truth": "ai",
-   "name": "flux.2-klein-4b",
-   "n": 50,
-   "likely_ai": 35,
-   "inconclusive": 14,
-   "likely_human": 1
-  },
-  {
-   "truth": "ai",
-   "name": "gpt-image",
-   "n": 50,
-   "likely_ai": 28,
-   "inconclusive": 12,
-   "likely_human": 10
-  },
-  {
-   "truth": "ai",
-   "name": "gpt-image-2.5",
-   "n": 40,
-   "likely_ai": 23,
-   "inconclusive": 8,
-   "likely_human": 9
-  },
-  {
-   "truth": "ai",
-   "name": "gpt-image-2.5-sunburst-2026-09-08",
-   "n": 98,
-   "likely_ai": 69,
-   "inconclusive": 23,
-   "likely_human": 6
-  },
-  {
-   "truth": "ai",
-   "name": "ideogram-4.6",
-   "n": 4,
-   "likely_ai": 0,
-   "inconclusive": 4,
-   "likely_human": 0
-  },
-  {
-   "truth": "ai",
-   "name": "nano-banana-3",
-   "n": 99,
-   "likely_ai": 70,
-   "inconclusive": 26,
-   "likely_human": 3
-  },
-  {
-   "truth": "ai",
-   "name": "qwen-image-2.1",
-   "n": 17,
-   "likely_ai": 10,
-   "inconclusive": 4,
-   "likely_human": 3
+   "inconclusive": 28,
+   "likely_human": 221
   },
   {
    "truth": "human",
    "name": "Digital art",
-   "n": 40,
-   "likely_ai": 0,
-   "inconclusive": 6,
-   "likely_human": 34
+   "n": 250,
+   "likely_ai": 37,
+   "inconclusive": 62,
+   "likely_human": 151
   },
   {
    "truth": "human",
-   "name": "Digital painting",
-   "n": 34,
-   "likely_ai": 1,
-   "inconclusive": 10,
-   "likely_human": 23
-  },
-  {
-   "truth": "human",
-   "name": "Historic photograph",
-   "n": 20,
-   "likely_ai": 0,
-   "inconclusive": 0,
-   "likely_human": 20
-  },
-  {
-   "truth": "human",
-   "name": "Illustration and print",
+   "name": "Sketches",
    "n": 50,
    "likely_ai": 0,
    "inconclusive": 0,
@@ -888,139 +776,273 @@
   },
   {
    "truth": "human",
-   "name": "Modern photo",
-   "n": 68,
-   "likely_ai": 12,
-   "inconclusive": 22,
-   "likely_human": 34
-  },
-  {
-   "truth": "human",
-   "name": "Photography",
-   "n": 100,
-   "likely_ai": 5,
-   "inconclusive": 19,
-   "likely_human": 76
-  },
-  {
-   "truth": "human",
-   "name": "Traditional art",
-   "n": 80,
+   "name": "Watercolor",
+   "n": 50,
    "likely_ai": 0,
+   "inconclusive": 5,
+   "likely_human": 45
+  },
+  {
+   "truth": "human",
+   "name": "Ink painting",
+   "n": 50,
+   "likely_ai": 1,
+   "inconclusive": 1,
+   "likely_human": 48
+  },
+  {
+   "truth": "ai",
+   "name": "Community AI images",
+   "n": 295,
+   "likely_ai": 261,
+   "inconclusive": 22,
+   "likely_human": 12
+  },
+  {
+   "truth": "ai",
+   "name": "New AI models",
+   "n": 180,
+   "likely_ai": 148,
+   "inconclusive": 20,
+   "likely_human": 12
+  },
+  {
+   "truth": "ai",
+   "name": "GPT Image",
+   "n": 30,
+   "likely_ai": 26,
    "inconclusive": 4,
-   "likely_human": 76
+   "likely_human": 0
+  },
+  {
+   "truth": "ai",
+   "name": "Midjourney 7",
+   "n": 100,
+   "likely_ai": 74,
+   "inconclusive": 15,
+   "likely_human": 11
+  }
+ ],
+ "by_generator": [
+  {
+   "name": "Ernie",
+   "n": 3,
+   "likely_ai": 1,
+   "inconclusive": 1,
+   "likely_human": 1
+  },
+  {
+   "name": "Flux.1 Kontext",
+   "n": 2,
+   "likely_ai": 2,
+   "inconclusive": 0,
+   "likely_human": 0
+  },
+  {
+   "name": "Flux.2 D",
+   "n": 6,
+   "likely_ai": 6,
+   "inconclusive": 0,
+   "likely_human": 0
+  },
+  {
+   "name": "Flux.2 Klein 4B",
+   "n": 36,
+   "likely_ai": 31,
+   "inconclusive": 5,
+   "likely_human": 0
+  },
+  {
+   "name": "Flux.2 Klein 4B-base",
+   "n": 11,
+   "likely_ai": 8,
+   "inconclusive": 2,
+   "likely_human": 1
+  },
+  {
+   "name": "Flux.2 Klein 9B",
+   "n": 40,
+   "likely_ai": 37,
+   "inconclusive": 1,
+   "likely_human": 2
+  },
+  {
+   "name": "Flux.2 Klein 9B-base",
+   "n": 8,
+   "likely_ai": 7,
+   "inconclusive": 1,
+   "likely_human": 0
+  },
+  {
+   "name": "Grok",
+   "n": 17,
+   "likely_ai": 16,
+   "inconclusive": 1,
+   "likely_human": 0
+  },
+  {
+   "name": "Krea 2",
+   "n": 40,
+   "likely_ai": 35,
+   "inconclusive": 3,
+   "likely_human": 2
+  },
+  {
+   "name": "Nano Banana",
+   "n": 12,
+   "likely_ai": 11,
+   "inconclusive": 1,
+   "likely_human": 0
+  },
+  {
+   "name": "OpenAI",
+   "n": 40,
+   "likely_ai": 35,
+   "inconclusive": 2,
+   "likely_human": 3
+  },
+  {
+   "name": "Qwen",
+   "n": 14,
+   "likely_ai": 12,
+   "inconclusive": 1,
+   "likely_human": 1
+  },
+  {
+   "name": "Qwen 2",
+   "n": 1,
+   "likely_ai": 1,
+   "inconclusive": 0,
+   "likely_human": 0
+  },
+  {
+   "name": "Qwen 2.1",
+   "n": 5,
+   "likely_ai": 5,
+   "inconclusive": 0,
+   "likely_human": 0
+  },
+  {
+   "name": "Seedream",
+   "n": 6,
+   "likely_ai": 6,
+   "inconclusive": 0,
+   "likely_human": 0
+  },
+  {
+   "name": "ZImageBase",
+   "n": 14,
+   "likely_ai": 12,
+   "inconclusive": 1,
+   "likely_human": 1
+  },
+  {
+   "name": "ZImageTurbo",
+   "n": 40,
+   "likely_ai": 36,
+   "inconclusive": 3,
+   "likely_human": 1
+  },
+  {
+   "name": "flux-3-klein",
+   "n": 29,
+   "likely_ai": 26,
+   "inconclusive": 3,
+   "likely_human": 0
+  },
+  {
+   "name": "gpt-image-2.5-sunburst",
+   "n": 33,
+   "likely_ai": 30,
+   "inconclusive": 3,
+   "likely_human": 0
+  },
+  {
+   "name": "mai-image-2.7-flash",
+   "n": 28,
+   "likely_ai": 27,
+   "inconclusive": 1,
+   "likely_human": 0
+  },
+  {
+   "name": "minimax-h3-image",
+   "n": 33,
+   "likely_ai": 20,
+   "inconclusive": 7,
+   "likely_human": 6
+  },
+  {
+   "name": "muse-image",
+   "n": 27,
+   "likely_ai": 21,
+   "inconclusive": 4,
+   "likely_human": 2
+  },
+  {
+   "name": "seedream-5.5",
+   "n": 30,
+   "likely_ai": 24,
+   "inconclusive": 2,
+   "likely_human": 4
   }
  ],
  "generators_never_trained_on": {
-  "rate": 0.6889,
-  "count": 155,
-  "n": 225,
+  "rate": 0.7553,
+  "count": 142,
+  "n": 188,
   "ci95": [
-   0.6257,
-   0.7458
+   0.6892,
+   0.8113
   ]
  },
- "baselines": {
-  "Community Forensics (threshold 0.5)": {
-   "n": 842,
-   "accuracy": 0.4834,
-   "precision": 0.8261,
-   "recall": 0.0422,
-   "f1": 0.0803,
-   "false_positive_rate": 0.0102,
-   "false_negative_rate": 0.9578,
-   "false_positive_ci95": [
-    0.004,
-    0.0259
-   ],
-   "confusion_matrix": {
-    "tp": 19,
-    "fp": 4,
-    "fn": 431,
-    "tn": 388
-   },
-   "auc": 0.5859
-  },
-  "Frontier Aug 2026 (its published threshold)": {
-   "n": 842,
-   "accuracy": 0.8112,
-   "precision": 0.8089,
-   "recall": 0.8467,
-   "f1": 0.8274,
-   "false_positive_rate": 0.2296,
-   "false_negative_rate": 0.1533,
-   "false_positive_ci95": [
-    0.1907,
-    0.2737
-   ],
-   "confusion_matrix": {
-    "tp": 381,
-    "fp": 90,
-    "fn": 69,
-    "tn": 302
-   },
-   "auc": 0.8924
-  }
- },
- "human_lookalike_ai_art": {
-  "rate": 0.6214,
-  "count": 64,
-  "n": 103,
-  "ci95": [
-   0.5249,
-   0.7091
-  ],
-  "inconclusive": 22,
-  "wrongly_cleared": 17
- },
  "human_art_wrongly_flagged": {
-  "rate": 0.0049,
-  "count": 1,
-  "n": 204,
+  "rate": 0.095,
+  "count": 38,
+  "n": 400,
   "ci95": [
-   0.0009,
-   0.0272
+   0.07,
+   0.1277
   ]
  },
  "summary": [
   {
    "name": "Human art",
-   "n": 204,
-   "likely_ai": 1,
-   "inconclusive": 20,
-   "likely_human": 183
+   "n": 400,
+   "likely_ai": 38,
+   "inconclusive": 68,
+   "likely_human": 294
   },
   {
    "name": "Human photographs",
-   "n": 188,
-   "likely_ai": 17,
-   "inconclusive": 41,
-   "likely_human": 130
+   "n": 250,
+   "likely_ai": 1,
+   "inconclusive": 28,
+   "likely_human": 221
   },
   {
    "name": "All AI images",
-   "n": 450,
-   "likely_ai": 301,
-   "inconclusive": 109,
-   "likely_human": 40
+   "n": 605,
+   "likely_ai": 509,
+   "inconclusive": 61,
+   "likely_human": 35
   },
   {
-   "name": "AI art that can pass as human",
-   "n": 103,
-   "likely_ai": 64,
-   "inconclusive": 22,
-   "likely_human": 17
+   "name": "AI models it never trained on",
+   "n": 188,
+   "likely_ai": 142,
+   "inconclusive": 27,
+   "likely_human": 19
   }
- ],
- "notes": [
-  "Most human images wrongly called AI were modern photographs. AI images that slipped through were often ink drawings, pencil sketches and vintage-style paintings.",
-  "Each image was checked at a matched size and compression, so file quality could not give the answer away. The detector's limits were set on different images and locked before this test."
  ],
  "photos_partly_edited_with_ai": {
   "name": "Real photos edited with AI",
   "n": 67,
-  "likely_ai": 14,
-  "inconclusive": 21,
-  "likely_human": 32
- }
+  "likely_ai": 4,
+  "inconclusive": 11,
+  "likely_human": 52
+ },
+ "notes": [
+  "Digital art is the weak spot. Almost every human image wrongly called AI was modern digital art, about 1 in 7 of those tested. Photographs, sketches, watercolors and ink paintings were almost never flagged.",
+  "Each image was checked at a matched size and compression, so file quality could not give the answer away. The detector and its limits were locked before this test."
+ ]
 }

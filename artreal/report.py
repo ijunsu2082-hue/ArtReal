@@ -203,11 +203,11 @@ def build_limitations(detector, verdict):
             f"{NOT_GROUNDS} Ask the artist about their process, such as sketches, layers or "
             "work-in-progress files, before drawing conclusions."
         )
-        notes.append("In testing, most human images wrongly called AI were modern photographs, so take extra care with photos.")
+        notes.append("In testing, about 1 in 7 human-made digital artworks was wrongly called AI, far more than any other kind of image. Take extra care with digital art.")
     if verdict == "likely_human":
         notes.append(
-            "AI images can be missed. In testing, the ones that slipped through were often ink drawings, "
-            "pencil sketches and vintage-style paintings."
+            "AI images can be missed. In testing, about 1 in 17 AI images was called human-made, "
+            "and Midjourney images were missed most."
         )
     notes += [
         "ArtReal can be wrong in both directions. Human-made art is sometimes read as AI, and AI images as human-made.",

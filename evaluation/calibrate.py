@@ -9,7 +9,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from metrics import auc, tpr_at_fpr
 from common import DATA, ROOT, load_rows
 
-CONDITIONS = ["standard", "social"]
+CONDITIONS = ["standard", "social", "screenshot"]
+CLOSE = 2304
+ORDER = ["original", "standard", "social", "screenshot", "cropped", "edited"]
+FIRST_TEST = {"t-docci": "Photography", "t-digital": "Digital art", "t-sketch": "Traditional art", "t-watercolor": "Traditional art", "t-ink": "Traditional art"}
 MAX_HUMAN_FLAGGED = 0.02
 MAX_AI_CLEARED = 0.05
 
@@ -18,18 +21,25 @@ def sigmoid(x):
     return 1 / (1 + np.exp(-np.clip(x, -30, 30)))
 
 
-def load(split, condition):
-    d = np.load(DATA / "embeddings" / f"{split}-{condition}.npz")
-    rows = {r["file"]: r for r in load_rows(split)}
-    keep = [i for i, f in enumerate(d["files"]) if f in rows]
-    return [rows[d["files"][i]] for i in keep], d["feats"][keep], d["logits"][keep]
+def load(condition):
+    rows, close, wide = [], [], []
+    for split in ("dev", "test"):
+        d = np.load(DATA / "practice" / f"{split}-{condition}.npz")
+        by = {r["file"]: r for r in load_rows(split)}
+        rows += [by[f] for f in d["files"]]
+        close.append(d["close"].astype(np.float32))
+        wide.append(d["wide"].astype(np.float32))
+    for f in sorted((DATA / "fresh").glob("*.npz")):
+        d = np.load(f)
+        k = ORDER.index(condition)
+        rows += [{"label": int(d["y"]), "source": f.stem, "group": FIRST_TEST.get(f.stem, "AI"), "sha256": s} for s in d["sha"]]
+        close.append(d["close"][:, k].astype(np.float32))
+        wide.append(d["wide"][:, k].astype(np.float32))
+    return rows, np.concatenate(close), np.concatenate(wide)
 
 
-def head():
-    h = np.load(ROOT / "models" / "artreal-head.npz")
-    info = json.loads((ROOT / "evaluation" / "training.json").read_text())
-    block = {"frontier": slice(0, 384), "commfor": slice(384, 768), "both": slice(0, 768)}[info["features"]]
-    return h["weight"], float(h["bias"]), block
+def logits(close, wide, weight, bias):
+    return close @ weight[:CLOSE] + (wide @ weight[CLOSE:] + bias)[:, None]
 
 
 def decide(view_scores, t):
@@ -41,16 +51,14 @@ def decide(view_scores, t):
 
 
 def main():
-    w, b, block = head()
-    y, z, base = [], [], []
+    head = np.load(ROOT / "models" / "artreal-head.npz")
+    y, z = [], []
     for c in CONDITIONS:
-        rows, feats, logits = load("dev", c)
+        rows, close, wide = load(c)
         y.append(np.array([r["label"] for r in rows]))
-        z.append(feats[:, :, block] @ w + b)
-        base.append(logits)
-    for c, yy, zz, bb in zip(CONDITIONS, y, z, base):
-        print(c, len(yy), "ArtReal AUC", round(auc(yy, zz.mean(1)), 4), "caught@2%", round(tpr_at_fpr(yy, zz.mean(1), 0.02)[0], 3),
-              "| Frontier AUC", round(auc(yy, bb[:, :, 0].mean(1)), 4), "caught@2%", round(tpr_at_fpr(yy, bb[:, :, 0].mean(1), 0.02)[0], 3))
+        z.append(logits(close, wide, head["weight"], float(head["bias"])))
+        score = z[-1].mean(1)
+        print(c, len(rows), "AUC", round(auc(y[-1], score), 4), "caught@2%", round(tpr_at_fpr(y[-1], score, 0.02)[0], 3))
     y, z = np.concatenate(y), np.concatenate(z)
     platt = LogisticRegression(alpha=1e-3, class_weight="balanced").fit(z.mean(1)[:, None], y)
     slope, shift = float(platt.coef_[0, 0]), float(platt.intercept_[0])
@@ -62,7 +70,7 @@ def main():
     t = {
         "ai_at": round(max(ai_at, 0.5), 3), "human_at": round(min(human_at, 0.5), 3), "max_spread": 0.6, "calibrated": True,
         "slope": round(slope, 5), "shift": round(shift, 5),
-        "note": f"Set on {len(y) // len(CONDITIONS)} tuning images so that at most {MAX_HUMAN_FLAGGED:.0%} of human images are flagged and at most {MAX_AI_CLEARED:.0%} of AI images are cleared. The final test images were not used.",
+        "note": f"Set on {len(y) // len(CONDITIONS)} practice images so that at most {MAX_HUMAN_FLAGGED:.0%} of human images are flagged and at most {MAX_AI_CLEARED:.0%} of AI images are cleared. The final test images were not used.",
     }
     (ROOT / "config" / "thresholds.json").write_text(json.dumps(t, indent=2))
     verdict, _, _ = decide(views, t)
